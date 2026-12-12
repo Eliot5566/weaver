@@ -626,13 +626,8 @@ pub(crate) fn expand<'a, C: SchemaCacheLookup>(
     let mut public_groups = Vec::new();
     for (id, indexed_group) in index.attribute_groups() {
         if let AttributeGroup::Internal(_) = &indexed_group.item {
-            // Internal groups are not emitted, and their attributes are only resolved when a
-            // signal or public group uses them. Check their refs here so a missing attribute is
-            // reported even when nothing uses the group.
-            //
-            // Only the group's own entries are checked, so a bad ref in a nested internal group
-            // is reported on the group that defines it. Attributes inherited from a dependency
-            // group are not defined by any local group, so they are checked here too.
+            // Validate refs on unused internal groups; nested local refs are checked on their
+            // defining group.
             if let Some(group) = expanded.get(&ExpandKey::Group(id.clone())) {
                 for item in group
                     .items

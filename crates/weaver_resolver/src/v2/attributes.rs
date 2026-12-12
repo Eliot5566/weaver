@@ -85,16 +85,8 @@ impl<'a, C: SchemaCacheLookup> Catalog<'a, C> {
         self.resolve_attribute_ref(&item.aref, consumer_id, consumer_excluded, provenance)
     }
 
-    /// Checks that an expanded group attribute item resolves, without adding it to the catalog.
-    ///
-    /// Used for internal attribute groups, which are not emitted on their own but must still
-    /// reference attributes that exist.
-    ///
-    /// Exclusion is not checked: an internal group may reference an excluded attribute, and the
-    /// leak is reported when a public consumer uses the group.
-    ///
-    /// An attribute inherited from a dependency attribute group is checked against the
-    /// dependency version this registry selected, as [`Self::resolve_group_item`] does.
+    /// Checks that an expanded group attribute item resolves without adding it to the catalog or
+    /// checking exclusion.
     pub fn check_group_item(
         &self,
         item: &GroupAttributeItem,
